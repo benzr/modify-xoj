@@ -1,0 +1,6 @@
+xoj files are gz files
+> mv lecture_base_02.xoj lecture_base_02.gz
+> gzip -d lecture_base_02.gz
+> emacs lecture_base_02
+> gzip lecture_base_02
+> mv lecture_base_02.gz lecture_base_02.xoj
