@@ -43,9 +43,9 @@ for main_elem in root:
                 if 'filename' in elem.attrib.keys():
                     doc_filename = elem.attrib['filename']
             if elem.tag == "layer":
-                t_stroke = []
-                for stroke in elem:
-                    t_stroke.append(stroke)
+                t_layer = []
+                for layer_elem in elem:
+                    t_layer.append(layer_elem)
         if not page_num is None:
             r = ET.Element("xournal",attrib=xournal_attrib)
             t =  ET.SubElement(r,"title")
@@ -60,9 +60,9 @@ for main_elem in root:
             #b.set('domain', doc_domain)
             #b.set('type', doc_type)
             l = ET.SubElement(p,"layer")
-            for stroke in t_stroke:
-                s = ET.SubElement(l,"stroke",attrib=stroke.attrib)
-                s.text = stroke.text#[1:-1]
+            for layer_elem in t_layer:
+                s = ET.SubElement(l,layer_elem.tag,attrib=layer_elem.attrib)
+                s.text = layer_elem.text#[1:-1]
             #print (ET.dump(r))
             #print (ET.tostring(r))
             st = ET.tostring(r)
@@ -87,8 +87,8 @@ for main_elem in root:
                     stout+=(st+'\n')
             #print (stout)
             #print (ET.tostring(r, pretty_print=True))
-            file_page_xml = "page_%3.3d.xml"%(int(page_num)*10)
-            file_page_xoj = "page_%3.3d.xoj"%(int(page_num)*10)
+            file_page_xml = "page_%4.4d.xml"%(int(page_num)*10)
+            file_page_xoj = "page_%4.4d.xoj"%(int(page_num)*10)
             full_file_page_xml = os.path.join(xoj_path,file_page_xml)
             full_file_page_xoj = os.path.join(xoj_path,file_page_xoj)
             
