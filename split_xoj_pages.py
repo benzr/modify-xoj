@@ -1,5 +1,5 @@
 #import xml.etree.ElementTree as ET
-import lxml.etree as ET
+import lxml.etree as ET    # require pip install lxml
 from xml.dom import minidom
 import os
 import sys
