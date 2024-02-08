@@ -36,6 +36,7 @@ for main_elem in root:
             if elem.tag == "background":
                 if 'pageno' in elem.attrib.keys():
                     page_num = elem.attrib['pageno']
+                    print ("porcess page",page_num)
                 if 'type' in elem.attrib.keys():
                     doc_type = elem.attrib['type']
                 if 'domain' in elem.attrib.keys():
